@@ -1,0 +1,101 @@
+{
+  "envelope": {
+    "initials": "A&S",
+    "coupleTitle": "Anushka & Shivam",
+    "hintText": "Tap the seal to open"
+  },
+  "bride": {
+    "name": "Anushka",
+    "parents": "D/O Mr. Rajesh & Mrs. Sunita Mehra"
+  },
+  "groom": {
+    "name": "Shivam",
+    "parents": "S/O Mr. Arvind & Mrs. Kavita Malhotra"
+  },
+  "wedding": {
+    "dateFormatted": "Sunday, 14 February 2027",
+    "cardDate": "14th February 2027",
+    "time": "6:30 PM",
+    "venueName": "Amrit Mahal Palace",
+    "venueAddress": "Amrit Mahal Palace, Jal Marg, Old City, Jaipur",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur",
+    "countdownTarget": "2027-02-14T18:30:00+05:30"
+  },
+  "events": [
+    {
+      "id": "mehendi",
+      "name": "Mehendi",
+      "date": "12 Feb 2027",
+      "time": "4:00 PM onwards",
+      "venue": "Lotus Courtyard",
+      "note": "Greens & florals encouraged",
+      "image": "assets/images/event-mehendi.webp",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur"
+    },
+    {
+      "id": "haldi",
+      "name": "Haldi",
+      "date": "13 Feb 2027",
+      "time": "10:30 AM",
+      "venue": "Poolside Courtyard",
+      "note": "Yellow & ivory tones",
+      "image": "assets/images/event-haldi.webp",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur"
+    },
+    {
+      "id": "sangeet",
+      "name": "Sangeet",
+      "date": "13 Feb 2027",
+      "time": "7:00 PM",
+      "venue": "Royal Ballroom",
+      "note": "An evening of music and performances",
+      "image": "assets/images/event-sangeet.webp",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur"
+    },
+    {
+      "id": "shaadi",
+      "name": "Shaadi",
+      "date": "14 Feb 2027",
+      "time": "6:30 PM",
+      "venue": "Garden Mandap",
+      "note": "Baraat assembly at 5:30 PM",
+      "image": "assets/images/event-shaadi.webp",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur"
+    },
+    {
+      "id": "reception",
+      "name": "Reception",
+      "date": "15 Feb 2027",
+      "time": "8:00 PM",
+      "venue": "Palace Lawns",
+      "note": "Formal evening attire",
+      "image": "assets/images/event-reception.webp",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Amrit+Mahal+Palace%2C+Jal+Marg%2C+Jaipur"
+    }
+  ],
+  "gallery": [
+    {
+      "src": "assets/images/scene-walking.jpg",
+      "caption": "Hand in hand"
+    },
+    {
+      "src": "assets/images/scene-dancing.jpg",
+      "caption": "The first dance"
+    },
+    {
+      "src": "assets/images/scene-hands.jpg",
+      "caption": "Henna and promises"
+    },
+    {
+      "src": "assets/images/scene-balcony.jpg",
+      "caption": "Golden hour"
+    }
+  ],
+  "wishes": [
+    "May your evenings always be unhurried.",
+    "May the tea be hot and the arguments short.",
+    "May you keep choosing each other.",
+    "May your house be loud with the right people.",
+    "May the monsoon always find you together."
+  ]
+}
