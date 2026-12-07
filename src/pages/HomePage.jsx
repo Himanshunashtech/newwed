@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { WEDDING_DATA } from "../data/weddingData";
 import PinkEnvelope3D from "../components/PinkEnvelope3D";
 import MusicToggle from "../components/MusicToggle";
@@ -16,24 +16,38 @@ function clamp01(val) {
 export default function HomePage() {
   const musicRef = useRef(null);
   const farewellRef = useRef(null);
+  const [envelopeDone, setEnvelopeDone] = useState(false);
 
+  // Only preload above-the-fold hero images while envelope is visible so 3D opening stays 60fps
   useEffect(() => {
     document.title = `${WEDDING_DATA.bride.name} & ${WEDDING_DATA.groom.name} — Wedding Invitation`;
 
-    // Warm-preload and GPU-decode all page images in the background so every section renders in <1ms
-    const urls = new Set([
+    const heroPriority = [
       "/assets/images/opening-blush.jpg",
       WEDDING_DATA.hero.backgroundImage,
       WEDDING_DATA.hero.bloomImage,
-      "/assets/images/ganeshay-namh.webp",
+      "/assets/images/ganeshay-namh.webp"
+    ];
+    heroPriority.forEach((src) => {
+      if (!src) return;
+      const img = new Image();
+      img.src = src;
+    });
+  }, []);
+
+  // Stagger-decode remaining section images cleanly AFTER envelope opens (zero frame drops!)
+  useEffect(() => {
+    if (!envelopeDone) return;
+
+    const restUrls = [
       "/assets/images/lantern.webp",
       "/assets/images/invite-bg.webp",
       "/assets/images/Ornate-Pink-and-Gold-Jhumar.webp",
-      "/assets/images/Ornate-Ivory-Ganesha-Invitation-Frame.webp",
+      "/assets/images/Ornate-Ivory-Ganesha-Invitation-Frame.webp?v=2",
       "/assets/images/Pastel-Gold-Lotus-Emblem.webp",
       "/assets/images/gold-flourish.webp",
-      "/assets/images/fan-left.webp",
-      "/assets/images/fan-right.webp",
+      "/assets/images/fan-left.webp?v=2",
+      "/assets/images/fan-right.webp?v=2",
       "/assets/images/decor-jhoomer.webp",
       "/assets/images/decor-chandelier.webp",
       "/assets/images/decor-nazar.webp",
@@ -46,24 +60,31 @@ export default function HomePage() {
       "/assets/images/countdown-garland.webp",
       ...WEDDING_DATA.events.map((e) => e.image),
       ...WEDDING_DATA.gallery.map((g) => g.src)
-    ]);
+    ];
 
-    const warmCache = [];
-    const timer = setTimeout(() => {
-      urls.forEach((src) => {
+    let cancelled = false;
+    let idx = 0;
+
+    function warmNextBatch() {
+      if (cancelled || idx >= restUrls.length) return;
+      const batch = restUrls.slice(idx, idx + 3);
+      idx += 3;
+      batch.forEach((src) => {
         if (!src) return;
         const img = new Image();
         img.decoding = "async";
         img.src = src;
-        if (img.decode) {
-          img.decode().catch(() => {});
-        }
-        warmCache.push(img);
+        if (img.decode) img.decode().catch(() => {});
       });
-    }, 120);
+      setTimeout(warmNextBatch, 70);
+    }
 
-    return () => clearTimeout(timer);
-  }, []);
+    const startTimer = setTimeout(warmNextBatch, 100);
+    return () => {
+      cancelled = true;
+      clearTimeout(startTimer);
+    };
+  }, [envelopeDone]);
 
   // Scroll reveal ([data-reveal])
   useEffect(() => {
@@ -134,12 +155,13 @@ export default function HomePage() {
   }, []);
 
   return (
-    <main className="page">
+    <main className={envelopeDone ? "page" : "page is-envelope-active"}>
       <PinkEnvelope3D
         brideName={WEDDING_DATA.bride.name}
         groomName={WEDDING_DATA.groom.name}
         config={WEDDING_DATA.envelope}
         onOpenStart={() => musicRef.current?.play()}
+        onComplete={() => setEnvelopeDone(true)}
       />
 
       <MusicToggle ref={musicRef} src={WEDDING_DATA.music.src} />

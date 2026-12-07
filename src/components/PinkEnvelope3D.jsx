@@ -1,42 +1,43 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
-const PETALS = Array.from({ length: 24 }, (_, i) => {
+// Lightweight GPU-composited petals
+const PETALS = Array.from({ length: 14 }, (_, i) => {
   const tones = ["portal-petal--deep", "portal-petal--mid", "portal-petal--blush"];
   return {
     id: i,
     tone: tones[i % 3],
-    left: ((i * 37) % 94) + 3,
-    size: 14 + ((i * 7) % 16),
-    duration: 7 + ((i * 11) % 5),
-    delay: -((i * 1.5) % 10),
+    left: ((i * 37) % 92) + 4,
+    size: 14 + ((i * 7) % 14),
+    duration: 7.5 + ((i * 11) % 4),
+    delay: -((i * 1.7) % 9),
     rotate: (i * 47) % 360
   };
 });
 
 // Subtle twinkling gold/rose glitter motes on the closed pink envelope
-const AMBIENT_GLITTER = Array.from({ length: 28 }, (_, i) => ({
+const AMBIENT_GLITTER = Array.from({ length: 14 }, (_, i) => ({
   id: i,
-  x: 8 + ((i * 41) % 84),
-  y: 6 + ((i * 59) % 88),
-  size: 1.4 + ((i * 7) % 14) / 10,
-  dur: (1.8 + ((i * 13) % 18) / 10).toFixed(2),
+  x: 10 + ((i * 43) % 80),
+  y: 8 + ((i * 61) % 84),
+  size: 1.6 + ((i * 7) % 12) / 10,
+  dur: (2.0 + ((i * 13) % 16) / 10).toFixed(2),
   delay: (-((i * 19) % 24) / 10).toFixed(2),
-  isStar: i % 3 === 0,
+  isStar: i % 2 === 0,
   tone: i % 3 === 0 ? "gold" : i % 3 === 1 ? "rose" : "white"
 }));
 
-// Crisp 4-point star sparkles bursting outward in two waves when the seal breaks
-const STAR_SPARKLES = Array.from({ length: 42 }, (_, i) => {
-  const wave2 = i >= 18;
+// Crisp 4-point star sparkles (transform + opacity only, 60fps GPU composited)
+const STAR_SPARKLES = Array.from({ length: 22 }, (_, i) => {
+  const wave2 = i >= 10;
   const angle = (i * 137.508) % 360;
-  const dist = wave2 ? 26 + ((i * 47) % 62) : 14 + ((i * 37) % 38);
+  const dist = wave2 ? 26 + ((i * 47) % 58) : 14 + ((i * 37) % 36);
   const delay = wave2
-    ? (0.48 + ((i * 23) % 90) / 100).toFixed(2)
-    : (0.06 + ((i * 17) % 36) / 100).toFixed(2);
+    ? (0.45 + ((i * 23) % 75) / 100).toFixed(2)
+    : (0.05 + ((i * 17) % 30) / 100).toFixed(2);
   const dur = wave2
-    ? (1.25 + ((i * 11) % 55) / 100).toFixed(2)
-    : (0.95 + ((i * 13) % 45) / 100).toFixed(2);
-  const size = (2.2 + ((i * 19) % 24) / 10).toFixed(2);
+    ? (1.2 + ((i * 11) % 45) / 100).toFixed(2)
+    : (0.9 + ((i * 13) % 40) / 100).toFixed(2);
+  const size = (2.5 + ((i * 19) % 22) / 10).toFixed(2);
   const tones = ["gold", "white", "rose"];
   return {
     id: i,
@@ -45,18 +46,18 @@ const STAR_SPARKLES = Array.from({ length: 42 }, (_, i) => {
     delay,
     dur,
     size,
-    spin: ((i % 2 === 0 ? 1 : -1) * (90 + ((i * 31) % 180))).toFixed(0),
+    spin: ((i % 2 === 0 ? 1 : -1) * (90 + ((i * 31) % 160))).toFixed(0),
     tone: tones[i % 3]
   };
 });
 
-// Shimmering 3D tumbling glitter confetti flakes pouring out of the opening flap
-const GLITTER_FLAKES = Array.from({ length: 56 }, (_, i) => {
+// Shimmering 3D tumbling diamond glitter flakes (transform + opacity only)
+const GLITTER_FLAKES = Array.from({ length: 28 }, (_, i) => {
   const angle = (i * 137.5 + 22) % 360;
-  const dist = 20 + ((i * 53) % 72);
-  const delay = (0.15 + ((i * 29) % 115) / 100).toFixed(2);
-  const dur = (1.35 + ((i * 17) % 75) / 100).toFixed(2);
-  const size = (0.85 + ((i * 11) % 12) / 10).toFixed(2);
+  const dist = 20 + ((i * 53) % 68);
+  const delay = (0.14 + ((i * 29) % 95) / 100).toFixed(2);
+  const dur = (1.3 + ((i * 17) % 65) / 100).toFixed(2);
+  const size = (0.95 + ((i * 11) % 11) / 10).toFixed(2);
   const tones = ["gold", "champagne", "rose", "pearl"];
   return {
     id: i,
