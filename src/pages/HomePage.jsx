@@ -19,6 +19,50 @@ export default function HomePage() {
 
   useEffect(() => {
     document.title = `${WEDDING_DATA.bride.name} & ${WEDDING_DATA.groom.name} — Wedding Invitation`;
+
+    // Warm-preload and GPU-decode all page images in the background so every section renders in <1ms
+    const urls = new Set([
+      "/assets/images/opening-blush.jpg",
+      WEDDING_DATA.hero.backgroundImage,
+      WEDDING_DATA.hero.bloomImage,
+      "/assets/images/ganeshay-namh.webp",
+      "/assets/images/lantern.webp",
+      "/assets/images/invite-bg.webp",
+      "/assets/images/Ornate-Pink-and-Gold-Jhumar.webp",
+      "/assets/images/Ornate-Ivory-Ganesha-Invitation-Frame.webp",
+      "/assets/images/Pastel-Gold-Lotus-Emblem.webp",
+      "/assets/images/gold-flourish.webp",
+      "/assets/images/fan-left.webp",
+      "/assets/images/fan-right.webp",
+      "/assets/images/decor-jhoomer.webp",
+      "/assets/images/decor-chandelier.webp",
+      "/assets/images/decor-nazar.webp",
+      "/assets/images/decor-peacock.webp",
+      "/assets/images/decor-camel.webp",
+      "/assets/images/decor-horse.webp",
+      "/assets/images/gallery-frame.webp",
+      "/assets/images/sunset-sky.jpg",
+      "/assets/images/title-rule.webp",
+      "/assets/images/countdown-garland.webp",
+      ...WEDDING_DATA.events.map((e) => e.image),
+      ...WEDDING_DATA.gallery.map((g) => g.src)
+    ]);
+
+    const warmCache = [];
+    const timer = setTimeout(() => {
+      urls.forEach((src) => {
+        if (!src) return;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+        if (img.decode) {
+          img.decode().catch(() => {});
+        }
+        warmCache.push(img);
+      });
+    }, 120);
+
+    return () => clearTimeout(timer);
   }, []);
 
   // Scroll reveal ([data-reveal])
@@ -132,7 +176,8 @@ export default function HomePage() {
           aria-hidden="true"
           width="1920"
           height="1024"
-          loading="lazy"
+          loading="eager"
+          decoding="async"
         />
         <div className="closing__wash" aria-hidden="true" />
         <div className="aurora" aria-hidden="true">

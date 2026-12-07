@@ -34,16 +34,16 @@ export default function EventsSection({ section, events }) {
   return (
     <section className="band band--events" id="events">
       <div className="events__decor" aria-hidden="true">
-        <img className="decor decor--jhoomer decor--jhoomer-l" src="/assets/images/decor-jhoomer.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--jhoomer decor--jhoomer-r" src="/assets/images/decor-jhoomer.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--chandelier decor--chandelier-1" src="/assets/images/decor-chandelier.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--chandelier decor--chandelier-2" src="/assets/images/decor-chandelier.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--nazar decor--nazar-1" src="/assets/images/decor-nazar.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--nazar decor--nazar-2" src="/assets/images/decor-nazar.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--nazar decor--nazar-3" src="/assets/images/decor-nazar.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--peacock" src="/assets/images/decor-peacock.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--camel" src="/assets/images/decor-camel.webp" alt="" loading="lazy" draggable="false" />
-        <img className="decor decor--horse" src="/assets/images/decor-horse.webp" alt="" loading="lazy" draggable="false" />
+        <img className="decor decor--jhoomer decor--jhoomer-l" src="/assets/images/decor-jhoomer.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--jhoomer decor--jhoomer-r" src="/assets/images/decor-jhoomer.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--chandelier decor--chandelier-1" src="/assets/images/decor-chandelier.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--chandelier decor--chandelier-2" src="/assets/images/decor-chandelier.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--nazar decor--nazar-1" src="/assets/images/decor-nazar.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--nazar decor--nazar-2" src="/assets/images/decor-nazar.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--nazar decor--nazar-3" src="/assets/images/decor-nazar.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--peacock" src="/assets/images/decor-peacock.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--camel" src="/assets/images/decor-camel.webp" alt="" loading="eager" decoding="async" draggable="false" />
+        <img className="decor decor--horse" src="/assets/images/decor-horse.webp" alt="" loading="eager" decoding="async" draggable="false" />
       </div>
 
       <div className="wrap wrap--wide">
@@ -61,7 +61,8 @@ export default function EventsSection({ section, events }) {
             src="/assets/images/gold-flourish.webp"
             alt=""
             aria-hidden="true"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             width="888"
             height="124"
           />
@@ -83,7 +84,8 @@ export default function EventsSection({ section, events }) {
                       className="event__art"
                       src={ev.image}
                       alt={ev.name}
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                       draggable="false"
                     />
                     <h3 className="event__name">{ev.name}</h3>

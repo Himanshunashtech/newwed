@@ -50,7 +50,7 @@ export default function CountdownSection({ targetDate, countdown }) {
           height="443"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
       </div>
@@ -63,7 +63,7 @@ export default function CountdownSection({ targetDate, countdown }) {
           height="941"
           alt=""
           aria-hidden="true"
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
         <div

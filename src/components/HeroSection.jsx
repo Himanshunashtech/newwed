@@ -40,7 +40,8 @@ export function LanternLayer({ count = 9, travel = 1.15 }) {
           <img
             src="/assets/images/lantern.webp"
             alt=""
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             width={Math.round(item.width)}
             height={Math.round(item.height)}
           />
@@ -100,6 +101,9 @@ export default function HeroSection({ brideName, groomName, hero, dateFormatted 
           src={hero.backgroundImage}
           width="1024"
           height="1536"
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
           alt="Watercolour illustration of a sandstone palace beneath a blush dawn sky"
         />
       </div>

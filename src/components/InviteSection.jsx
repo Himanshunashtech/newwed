@@ -9,7 +9,7 @@ export default function InviteSection({ bride, groom, wedding, invite }) {
           width="941"
           height="1672"
           alt=""
-          loading="lazy"
+          loading="eager"
           decoding="async"
         />
       </div>
@@ -21,7 +21,7 @@ export default function InviteSection({ bride, groom, wedding, invite }) {
         height="1672"
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        loading="eager"
         decoding="async"
       />
 
@@ -46,7 +46,7 @@ export default function InviteSection({ bride, groom, wedding, invite }) {
             height="1024"
             alt=""
             aria-hidden="true"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
 
@@ -71,7 +71,7 @@ export default function InviteSection({ bride, groom, wedding, invite }) {
             height="1024"
             alt=""
             aria-hidden="true"
-            loading="lazy"
+            loading="eager"
             decoding="async"
           />
 

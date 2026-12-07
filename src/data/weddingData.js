@@ -8,8 +8,8 @@
  */
 
 export const WEDDING_DATA = {
-  // 0. Site URL for WhatsApp Link Previews (e.g. "https://your-wedding-site.com", leave "" for relative)
-  siteUrl: "",
+  // 0. Site URL for WhatsApp Link Previews
+  siteUrl: "https://newwed.pages.dev",
 
   // 1. 3D Pink Opening Envelope
   envelope: {

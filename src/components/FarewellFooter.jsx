@@ -23,7 +23,8 @@ const FarewellFooter = forwardRef(function FarewellFooter(
     release: releaseWish
   }));
 
-  const handleWhatsAppShare = () => {
+  const handleWhatsAppShare = async () => {
+    const shareTitle = `${brideName} & ${groomName} — Wedding Invitation | ${wedding.dateFormatted}`;
     const shareText = [
       `💌 *Wedding Invitation*`,
       ``,
@@ -34,6 +35,25 @@ const FarewellFooter = forwardRef(function FarewellFooter(
       `Tap the link to open our wedding envelope:`,
       window.location.href
     ].join("\n");
+
+    // On mobile browsers supporting file sharing, attach the card image directly
+    if (navigator.share && navigator.canShare) {
+      try {
+        const res = await fetch("/assets/images/whatsapp-share-envelope.jpg");
+        const blob = await res.blob();
+        const file = new File([blob], "wedding-invitation.jpg", { type: "image/jpeg" });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            files: [file]
+          });
+          return;
+        }
+      } catch {
+        // Fallback to WhatsApp link below
+      }
+    }
 
     const waUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     window.open(waUrl, "_blank", "noopener,noreferrer");
@@ -58,7 +78,8 @@ const FarewellFooter = forwardRef(function FarewellFooter(
             src="/assets/images/gold-flourish.webp"
             alt=""
             aria-hidden="true"
-            loading="lazy"
+            loading="eager"
+            decoding="async"
             width="888"
             height="124"
           />

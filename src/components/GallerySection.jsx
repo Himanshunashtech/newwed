@@ -85,7 +85,8 @@ export default function GallerySection({ section, photos }) {
               src="/assets/images/gold-flourish.webp"
               alt=""
               aria-hidden="true"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
               width="888"
               height="124"
             />
@@ -172,7 +173,7 @@ export default function GallerySection({ section, photos }) {
                   aria-label={`Show photo ${idx + 1}`}
                   onClick={() => selectPhoto(idx)}
                 >
-                  <img className="thumb__photo" src={photo.src} alt={photo.caption} loading="lazy" />
+                  <img className="thumb__photo" src={photo.src} alt={photo.caption} loading="eager" decoding="async" />
                   <img
                     className="thumb__art"
                     src="/assets/images/gallery-frame.webp"
