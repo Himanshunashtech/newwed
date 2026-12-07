@@ -276,7 +276,7 @@ execFileSync(
   "python",
   [
     "-c",
-    `from PIL import Image; im = Image.open(r'${OUT_PNG}').convert('RGB'); im.save(r'${OUT_JPG}', 'JPEG', quality=88, optimize=True)`
+    `from PIL import Image; im = Image.open(r'${OUT_PNG}').convert('RGB'); im.save(r'${OUT_JPG}', 'JPEG', quality=80, optimize=True, progressive=True)`
   ],
   { stdio: "inherit" }
 );
